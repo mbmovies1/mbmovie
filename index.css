@@ -1,0 +1,95 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", "Poppins", sans-serif;
+  --font-display: "Poppins", "Inter", sans-serif;
+}
+
+/* Custom global styles for the premium dark navy theme */
+body {
+  background-color: #0a1128;
+  color: #f3f4f6;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  perspective: 1200px; /* Enable global scene perspective */
+}
+
+/* Beautiful modern scrollbar for the dark theme */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #060b1b;
+}
+::-webkit-scrollbar-thumb {
+  background: #1e3a8a;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3b82f6;
+}
+
+/* Input styles focus ring override */
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px #facc15;
+}
+
+/* 3D and Tilt Utility Classes */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+}
+
+/* Tactile 3D Buttons */
+.btn-3d {
+  position: relative;
+  transition: all 0.1s ease-in-out;
+  transform-style: preserve-3d;
+}
+.btn-3d::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: rgba(0, 0, 0, 0.2);
+  transform: translate3d(0, 4px, -1px);
+  transition: all 0.1s ease-in-out;
+}
+.btn-3d:active {
+  transform: translate3d(0, 3px, 0);
+}
+.btn-3d:active::after {
+  transform: translate3d(0, 1px, -1px);
+}
+
+/* Movie Card 3D tilt effects */
+.card-3d {
+  transform: perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1);
+  transition: transform 0.4s cubic-bezier(0.1, 0.9, 0.2, 1), shadow 0.4s ease;
+  transform-style: preserve-3d;
+}
+.card-3d:hover {
+  transform: perspective(1000px) rotateX(6deg) rotateY(-6deg) scale3d(1.03, 1.03, 1.03);
+  box-shadow: 0 25px 45px -10px rgba(0, 0, 0, 0.6), 0 10px 20px -5px rgba(59, 130, 246, 0.15);
+}
+
+.translate-z-10 {
+  transform: translateZ(10px);
+}
+.translate-z-20 {
+  transform: translateZ(20px);
+}
+.translate-z-30 {
+  transform: translateZ(30px);
+}
+

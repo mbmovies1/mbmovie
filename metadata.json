@@ -1,0 +1,6 @@
+{
+  "name": "MB Movies",
+  "description": "Premium Movie & Web Series Catalog Website with WhatsApp-based Ordering and Admin Panel",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
